@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>CultureCanvas AI</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body {
+  background: #0a0f1c;
+  color: white;
+  overflow-x: hidden;
+}
+
+/* NAVBAR */
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 60px;
+  position: fixed;
+  width: 100%;
+  backdrop-filter: blur(12px);
+  background: rgba(10,15,28,0.6);
+  z-index: 10;
+}
+
+nav h1 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+nav button {
+  background: linear-gradient(135deg,#00c853,#00e676);
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  color: black;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 60px;
+}
+
+.hero h1 {
+  font-size: 64px;
+  line-height: 1.1;
+  max-width: 800px;
+}
+
+.hero span {
+  background: linear-gradient(90deg,#00e676,#69f0ae);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  margin-top: 20px;
+  color: #a0a8c0;
+  font-size: 18px;
+  max-width: 600px;
+}
+
+.cta {
+  margin-top: 30px;
+}
+
+.cta button {
+  margin-right: 15px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  border: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primary {
+  background: linear-gradient(135deg,#00c853,#00e676);
+  color: black;
+}
+
+.secondary {
+  background: transparent;
+  border: 1px solid #444;
+  color: white;
+}
+
+/* SECTION */
+section {
+  padding: 120px 60px;
+}
+
+/* FEATURES */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 30px;
+}
+
+.card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.1);
+  padding: 30px;
+  border-radius: 20px;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: #00e676;
+}
+
+.card h3 {
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #a0a8c0;
+}
+
+/* HOW */
+.steps {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.step {
+  flex: 1;
+}
+
+.step h4 {
+  margin-bottom: 10px;
+}
+
+/* CTA SECTION */
+.cta-section {
+  text-align: center;
+  background: linear-gradient(135deg,#00c853,#00e676);
+  color: black;
+  border-radius: 30px;
+  padding: 80px 40px;
+}
+
+.cta-section h2 {
+  font-size: 40px;
+}
+
+footer {
+  text-align: center;
+  padding: 40px;
+  color: #777;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .steps {
+    flex-direction: column;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <h1>CultureCanvas AI</h1>
+  <button>Join Waitlist</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1>
+    Transform HR Text into  
+    <span>Intelligent, Inclusive Design</span>
+  </h1>
+
+  <p>
+    CultureCanvas AI converts job descriptions, onboarding documents, and hiring content into
+    high-quality visual assets — instantly inside Adobe Express.
+  </p>
+
+  <div class="cta">
+    <button class="primary">Request Early Access</button>
+    <button class="secondary">View Demo</button>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section>
+  <h2>HR Teams Are Forced to Be Designers</h2>
+  <p style="margin-top:10px;color:#a0a8c0;max-width:600px;">
+    Recruiters spend hours transforming raw documents into visuals. Most lack design expertise,
+    leading to inconsistent branding and missed opportunities.
+  </p>
+</section>
+
+<!-- FEATURES -->
+<section>
+  <h2 style="margin-bottom:40px;">Core Features</h2>
+
+  <div class="features">
+
+    <div class="card">
+      <h3>Day-One Automator</h3>
+      <p>
+        Automatically generate onboarding presentations the moment a candidate is hired.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>Inclusivity Scanner</h3>
+      <p>
+        Detect biased language and suggest inclusive alternatives in real-time.
+      </p>
+    </div>
+
+    <div class="card">
+      <h3>JD → Social Pipeline</h3>
+      <p>
+        Convert long job descriptions into engaging social media creatives instantly.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW -->
+<section>
+  <h2 style="margin-bottom:40px;">How It Works</h2>
+
+  <div class="steps">
+    <div class="step">
+      <h4>1. Input Content</h4>
+      <p class="muted">Paste your HR content</p>
+    </div>
+
+    <div class="step">
+      <h4>2. AI Processing</h4>
+      <p class="muted">Extract & enhance key insights</p>
+    </div>
+
+    <div class="step">
+      <h4>3. Generate Design</h4>
+      <p class="muted">Instant visuals in Adobe Express</p>
+    </div>
+  </div>
+</section>
+
+<!-- AI ETHICS -->
+<section>
+  <h2>Responsible AI for Inclusive Hiring</h2>
+  <p style="margin-top:10px;color:#a0a8c0;max-width:700px;">
+    CultureCanvas AI ensures every piece of content is inclusive, unbiased, and aligned with
+    modern workplace standards.
+  </p>
+</section>
+
+<!-- CTA -->
+<section>
+  <div class="cta-section">
+    <h2>Build Better Hiring Experiences</h2>
+    <p style="margin-top:10px;">
+      Join the next generation of AI-powered HR tools.
+    </p>
+    <button style="margin-top:20px;padding:14px 30px;border:none;border-radius:12px;font-weight:600;">
+      Get Early Access
+    </button>
+  </div>
+</section>
+
+<footer>
+  © 2026 CultureCanvas AI — Built for the future of work
+</footer>
+
+</body>
+</html>
