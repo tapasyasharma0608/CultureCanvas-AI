@@ -1,185 +1,180 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CultureCanvas AI</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
 
 <style>
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: 'Inter', sans-serif;
-}
+* { margin:0; padding:0; box-sizing:border-box; font-family: 'Inter', sans-serif; }
 
 body {
-  background: #0a0f1c;
+  background: radial-gradient(circle at top, #0f172a, #020617);
   color: white;
   overflow-x: hidden;
 }
 
-/* NAVBAR */
-nav {
-  display: flex;
-  justify-content: space-between;
-  padding: 20px 60px;
+/* ANIMATED BACKGROUND */
+body::before {
+  content: "";
   position: fixed;
-  width: 100%;
-  backdrop-filter: blur(12px);
-  background: rgba(10,15,28,0.6);
-  z-index: 10;
+  width: 600px;
+  height: 600px;
+  background: #00e676;
+  filter: blur(200px);
+  top: -100px;
+  left: -100px;
+  opacity: 0.3;
+  animation: float 8s infinite alternate;
 }
 
-nav h1 {
-  font-size: 20px;
-  font-weight: 600;
+@keyframes float {
+  from { transform: translate(0,0); }
+  to { transform: translate(100px,100px); }
 }
+
+/* NAV */
+nav {
+  display:flex;
+  justify-content:space-between;
+  padding:20px 60px;
+}
+
+nav h1 { font-size:20px; }
 
 nav button {
-  background: linear-gradient(135deg,#00c853,#00e676);
-  border: none;
-  padding: 10px 20px;
-  border-radius: 10px;
-  color: black;
-  font-weight: 600;
-  cursor: pointer;
+  background:#00e676;
+  color:black;
+  border:none;
+  padding:10px 20px;
+  border-radius:10px;
+  cursor:pointer;
 }
 
 /* HERO */
 .hero {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 60px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:100px 60px;
+}
+
+.hero-text {
+  max-width:600px;
 }
 
 .hero h1 {
-  font-size: 64px;
-  line-height: 1.1;
-  max-width: 800px;
+  font-size:60px;
+  line-height:1.1;
 }
 
 .hero span {
-  background: linear-gradient(90deg,#00e676,#69f0ae);
-  -webkit-background-clip: text;
-  color: transparent;
+  color:#00e676;
 }
 
 .hero p {
-  margin-top: 20px;
-  color: #a0a8c0;
-  font-size: 18px;
-  max-width: 600px;
+  margin-top:20px;
+  color:#94a3b8;
 }
 
-.cta {
-  margin-top: 30px;
+.hero-buttons {
+  margin-top:30px;
 }
 
-.cta button {
-  margin-right: 15px;
-  padding: 14px 28px;
-  border-radius: 12px;
-  border: none;
-  font-weight: 600;
-  cursor: pointer;
+.hero-buttons button {
+  margin-right:15px;
+  padding:14px 28px;
+  border-radius:12px;
+  border:none;
+  cursor:pointer;
 }
 
-.primary {
-  background: linear-gradient(135deg,#00c853,#00e676);
-  color: black;
+.primary { background:#00e676; color:black; }
+.secondary { background:transparent; border:1px solid #444; color:white; }
+
+/* MOCK UI */
+.mock {
+  width:450px;
+  height:300px;
+  background: rgba(255,255,255,0.05);
+  border-radius:20px;
+  backdrop-filter: blur(20px);
+  border:1px solid rgba(255,255,255,0.1);
+  padding:20px;
+  animation: floatCard 6s infinite alternate;
 }
 
-.secondary {
-  background: transparent;
-  border: 1px solid #444;
-  color: white;
+@keyframes floatCard {
+  from { transform: translateY(0px); }
+  to { transform: translateY(-20px); }
 }
 
-/* SECTION */
-section {
-  padding: 120px 60px;
+.mock-box {
+  height:50px;
+  background:#111827;
+  margin-bottom:10px;
+  border-radius:8px;
 }
 
 /* FEATURES */
+section { padding:100px 60px; }
+
 .features {
-  display: grid;
-  grid-template-columns: repeat(3,1fr);
-  gap: 30px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:30px;
 }
 
 .card {
+  padding:30px;
+  border-radius:20px;
   background: rgba(255,255,255,0.03);
-  border: 1px solid rgba(255,255,255,0.1);
-  padding: 30px;
-  border-radius: 20px;
-  transition: 0.3s;
+  border:1px solid rgba(255,255,255,0.1);
+  transition:0.3s;
 }
 
 .card:hover {
-  transform: translateY(-8px);
-  border-color: #00e676;
+  transform: translateY(-10px) scale(1.02);
+  border-color:#00e676;
 }
 
-.card h3 {
-  margin-bottom: 10px;
-}
+.card p { color:#94a3b8; margin-top:10px; }
 
-.card p {
-  color: #a0a8c0;
-}
-
-/* HOW */
-.steps {
-  display: flex;
-  justify-content: space-between;
-  gap: 30px;
+/* WORKFLOW */
+.workflow {
+  display:flex;
+  gap:30px;
 }
 
 .step {
-  flex: 1;
+  flex:1;
+  padding:20px;
+  border-left:3px solid #00e676;
 }
 
-.step h4 {
-  margin-bottom: 10px;
+/* CTA */
+.cta {
+  text-align:center;
+  background: linear-gradient(135deg,#00e676,#00c853);
+  padding:80px;
+  border-radius:30px;
+  color:black;
 }
 
-/* CTA SECTION */
-.cta-section {
-  text-align: center;
-  background: linear-gradient(135deg,#00c853,#00e676);
-  color: black;
-  border-radius: 30px;
-  padding: 80px 40px;
-}
-
-.cta-section h2 {
-  font-size: 40px;
-}
-
+/* FOOTER */
 footer {
-  text-align: center;
-  padding: 40px;
-  color: #777;
+  text-align:center;
+  padding:40px;
+  color:#888;
 }
 
 /* RESPONSIVE */
 @media(max-width:900px){
-  .features {
-    grid-template-columns: 1fr;
-  }
-
-  .steps {
-    flex-direction: column;
-  }
-
-  .hero h1 {
-    font-size: 40px;
-  }
+  .hero { flex-direction:column; }
+  .features { grid-template-columns:1fr; }
+  .workflow { flex-direction:column; }
 }
 </style>
 </head>
@@ -193,107 +188,93 @@ footer {
 
 <!-- HERO -->
 <div class="hero">
-  <h1>
-    Transform HR Text into  
-    <span>Intelligent, Inclusive Design</span>
-  </h1>
 
-  <p>
-    CultureCanvas AI converts job descriptions, onboarding documents, and hiring content into
-    high-quality visual assets — instantly inside Adobe Express.
-  </p>
+  <div class="hero-text">
+    <h1>
+      Turn HR Content into  
+      <span>Stunning, Inclusive Designs</span>
+    </h1>
 
-  <div class="cta">
-    <button class="primary">Request Early Access</button>
-    <button class="secondary">View Demo</button>
+    <p>
+      CultureCanvas AI transforms job descriptions and onboarding content into
+      beautiful, bias-free visual experiences — directly inside Adobe Express.
+    </p>
+
+    <div class="hero-buttons">
+      <button class="primary">Get Early Access</button>
+      <button class="secondary">See Demo</button>
+    </div>
   </div>
-</div>
 
-<!-- PROBLEM -->
-<section>
-  <h2>HR Teams Are Forced to Be Designers</h2>
-  <p style="margin-top:10px;color:#a0a8c0;max-width:600px;">
-    Recruiters spend hours transforming raw documents into visuals. Most lack design expertise,
-    leading to inconsistent branding and missed opportunities.
-  </p>
-</section>
+  <!-- FAKE PRODUCT UI -->
+  <div class="mock">
+    <div class="mock-box"></div>
+    <div class="mock-box"></div>
+    <div class="mock-box"></div>
+    <div class="mock-box"></div>
+  </div>
+
+</div>
 
 <!-- FEATURES -->
 <section>
-  <h2 style="margin-bottom:40px;">Core Features</h2>
+  <h2>Core Capabilities</h2>
 
   <div class="features">
 
     <div class="card">
-      <h3>Day-One Automator</h3>
-      <p>
-        Automatically generate onboarding presentations the moment a candidate is hired.
-      </p>
+      <h3>Day-One Automation</h3>
+      <p>Auto-generate onboarding decks instantly when a hire is confirmed.</p>
     </div>
 
     <div class="card">
-      <h3>Inclusivity Scanner</h3>
-      <p>
-        Detect biased language and suggest inclusive alternatives in real-time.
-      </p>
+      <h3>Inclusivity AI</h3>
+      <p>Detect bias and improve language in real-time hiring content.</p>
     </div>
 
     <div class="card">
-      <h3>JD → Social Pipeline</h3>
-      <p>
-        Convert long job descriptions into engaging social media creatives instantly.
-      </p>
+      <h3>JD → Social Engine</h3>
+      <p>Convert long job descriptions into social media creatives instantly.</p>
     </div>
 
   </div>
 </section>
 
-<!-- HOW -->
+<!-- WORKFLOW -->
 <section>
-  <h2 style="margin-bottom:40px;">How It Works</h2>
+  <h2>How It Works</h2>
 
-  <div class="steps">
+  <div class="workflow">
     <div class="step">
-      <h4>1. Input Content</h4>
-      <p class="muted">Paste your HR content</p>
+      <h4>1. Input</h4>
+      <p>Paste HR content</p>
     </div>
 
     <div class="step">
       <h4>2. AI Processing</h4>
-      <p class="muted">Extract & enhance key insights</p>
+      <p>Extract + optimize</p>
     </div>
 
     <div class="step">
-      <h4>3. Generate Design</h4>
-      <p class="muted">Instant visuals in Adobe Express</p>
+      <h4>3. Generate</h4>
+      <p>Create visuals instantly</p>
     </div>
   </div>
 </section>
 
-<!-- AI ETHICS -->
-<section>
-  <h2>Responsible AI for Inclusive Hiring</h2>
-  <p style="margin-top:10px;color:#a0a8c0;max-width:700px;">
-    CultureCanvas AI ensures every piece of content is inclusive, unbiased, and aligned with
-    modern workplace standards.
-  </p>
-</section>
-
 <!-- CTA -->
 <section>
-  <div class="cta-section">
-    <h2>Build Better Hiring Experiences</h2>
-    <p style="margin-top:10px;">
-      Join the next generation of AI-powered HR tools.
-    </p>
-    <button style="margin-top:20px;padding:14px 30px;border:none;border-radius:12px;font-weight:600;">
-      Get Early Access
+  <div class="cta">
+    <h2>Reimagine HR Communication</h2>
+    <p>AI-powered. Inclusive. Instant.</p>
+    <button style="margin-top:20px;padding:15px 30px;border:none;border-radius:10px;">
+      Join Early Access
     </button>
   </div>
 </section>
 
 <footer>
-  © 2026 CultureCanvas AI — Built for the future of work
+  © 2026 CultureCanvas AI
 </footer>
 
 </body>
