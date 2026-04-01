@@ -13,26 +13,6 @@
 body {
   background: radial-gradient(circle at top, #0f172a, #020617);
   color: white;
-  overflow-x: hidden;
-}
-
-/* ANIMATED BACKGROUND */
-body::before {
-  content: "";
-  position: fixed;
-  width: 600px;
-  height: 600px;
-  background: #00e676;
-  filter: blur(200px);
-  top: -100px;
-  left: -100px;
-  opacity: 0.3;
-  animation: float 8s infinite alternate;
-}
-
-@keyframes float {
-  from { transform: translate(0,0); }
-  to { transform: translate(100px,100px); }
 }
 
 /* NAV */
@@ -41,117 +21,77 @@ nav {
   justify-content:space-between;
   padding:20px 60px;
 }
-
-nav h1 { font-size:20px; }
-
 nav button {
   background:#00e676;
-  color:black;
   border:none;
   padding:10px 20px;
   border-radius:10px;
-  cursor:pointer;
 }
 
 /* HERO */
 .hero {
   display:flex;
-  justify-content:space-between;
   align-items:center;
+  justify-content:space-between;
   padding:100px 60px;
 }
 
-.hero-text {
-  max-width:600px;
-}
-
 .hero h1 {
-  font-size:60px;
+  font-size:58px;
   line-height:1.1;
 }
 
-.hero span {
-  color:#00e676;
-}
+.hero span { color:#00e676; }
 
 .hero p {
   margin-top:20px;
   color:#94a3b8;
 }
 
-.hero-buttons {
-  margin-top:30px;
-}
-
-.hero-buttons button {
-  margin-right:15px;
-  padding:14px 28px;
-  border-radius:12px;
-  border:none;
-  cursor:pointer;
-}
-
-.primary { background:#00e676; color:black; }
-.secondary { background:transparent; border:1px solid #444; color:white; }
-
-/* MOCK UI */
-.mock {
-  width:450px;
-  height:300px;
-  background: rgba(255,255,255,0.05);
+.hero img {
+  width:500px;
   border-radius:20px;
-  backdrop-filter: blur(20px);
-  border:1px solid rgba(255,255,255,0.1);
-  padding:20px;
-  animation: floatCard 6s infinite alternate;
 }
 
-@keyframes floatCard {
-  from { transform: translateY(0px); }
-  to { transform: translateY(-20px); }
-}
-
-.mock-box {
-  height:50px;
-  background:#111827;
-  margin-bottom:10px;
-  border-radius:8px;
-}
-
-/* FEATURES */
+/* SECTION */
 section { padding:100px 60px; }
 
+/* FEATURES */
 .features {
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:30px;
 }
-
 .card {
   padding:30px;
   border-radius:20px;
   background: rgba(255,255,255,0.03);
   border:1px solid rgba(255,255,255,0.1);
-  transition:0.3s;
 }
 
-.card:hover {
-  transform: translateY(-10px) scale(1.02);
-  border-color:#00e676;
-}
-
-.card p { color:#94a3b8; margin-top:10px; }
-
-/* WORKFLOW */
-.workflow {
+/* SPLIT */
+.split {
   display:flex;
-  gap:30px;
+  gap:50px;
+  align-items:center;
+}
+.split img {
+  width:450px;
+  border-radius:20px;
 }
 
-.step {
-  flex:1;
-  padding:20px;
-  border-left:3px solid #00e676;
+/* DEMO BOX */
+.demo {
+  background:#020617;
+  border:1px solid #1e293b;
+  padding:30px;
+  border-radius:20px;
+}
+.line {
+  height:15px;
+  background:#111827;
+  margin-bottom:10px;
+  border-radius:5px;
 }
 
 /* CTA */
@@ -172,9 +112,12 @@ footer {
 
 /* RESPONSIVE */
 @media(max-width:900px){
-  .hero { flex-direction:column; }
-  .features { grid-template-columns:1fr; }
-  .workflow { flex-direction:column; }
+  .hero, .split {
+    flex-direction:column;
+  }
+  .features {
+    grid-template-columns:1fr;
+  }
 }
 </style>
 </head>
@@ -182,38 +125,25 @@ footer {
 <body>
 
 <nav>
-  <h1>CultureCanvas AI</h1>
+  <h2>CultureCanvas AI</h2>
   <button>Join Waitlist</button>
 </nav>
 
 <!-- HERO -->
 <div class="hero">
-
-  <div class="hero-text">
+  <div>
     <h1>
       Turn HR Content into  
       <span>Stunning, Inclusive Designs</span>
     </h1>
 
     <p>
-      CultureCanvas AI transforms job descriptions and onboarding content into
-      beautiful, bias-free visual experiences — directly inside Adobe Express.
+      AI-powered engine that transforms job descriptions and onboarding docs
+      into beautiful, bias-free visual experiences inside Adobe Express.
     </p>
-
-    <div class="hero-buttons">
-      <button class="primary">Get Early Access</button>
-      <button class="secondary">See Demo</button>
-    </div>
   </div>
 
-  <!-- FAKE PRODUCT UI -->
-  <div class="mock">
-    <div class="mock-box"></div>
-    <div class="mock-box"></div>
-    <div class="mock-box"></div>
-    <div class="mock-box"></div>
-  </div>
-
+  <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71" />
 </div>
 
 <!-- FEATURES -->
@@ -221,44 +151,63 @@ footer {
   <h2>Core Capabilities</h2>
 
   <div class="features">
-
     <div class="card">
       <h3>Day-One Automation</h3>
-      <p>Auto-generate onboarding decks instantly when a hire is confirmed.</p>
+      <p>Generate onboarding decks instantly when a hire is confirmed.</p>
     </div>
 
     <div class="card">
       <h3>Inclusivity AI</h3>
-      <p>Detect bias and improve language in real-time hiring content.</p>
+      <p>Detect bias and improve hiring content in real-time.</p>
     </div>
 
     <div class="card">
       <h3>JD → Social Engine</h3>
-      <p>Convert long job descriptions into social media creatives instantly.</p>
+      <p>Turn job descriptions into ready-to-post creatives.</p>
     </div>
-
   </div>
 </section>
 
-<!-- WORKFLOW -->
+<!-- HOW IT WORKS -->
+<section class="split">
+  <div>
+    <h2>How It Works</h2>
+    <p style="margin-top:10px;color:#94a3b8;">
+      Paste your HR content → AI processes → generates polished designs instantly.
+    </p>
+
+    <div style="margin-top:20px;">
+      <p>✔ Extract insights</p>
+      <p>✔ Improve language</p>
+      <p>✔ Auto-design visuals</p>
+    </div>
+  </div>
+
+  <img src="https://images.unsplash.com/photo-1552664730-d307ca884978" />
+</section>
+
+<!-- LIVE DEMO FEEL -->
 <section>
-  <h2>How It Works</h2>
+  <h2>AI in Action</h2>
 
-  <div class="workflow">
-    <div class="step">
-      <h4>1. Input</h4>
-      <p>Paste HR content</p>
-    </div>
+  <div class="demo" style="margin-top:30px;">
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+    <div class="line"></div>
+  </div>
+</section>
 
-    <div class="step">
-      <h4>2. AI Processing</h4>
-      <p>Extract + optimize</p>
-    </div>
+<!-- ENTERPRISE -->
+<section class="split">
+  <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" />
 
-    <div class="step">
-      <h4>3. Generate</h4>
-      <p>Create visuals instantly</p>
-    </div>
+  <div>
+    <h2>Built for Enterprise HR Teams</h2>
+    <p style="margin-top:10px;color:#94a3b8;">
+      CultureCanvas integrates into hiring workflows, ensuring brand consistency,
+      inclusivity, and speed across all communication channels.
+    </p>
   </div>
 </section>
 
@@ -268,7 +217,7 @@ footer {
     <h2>Reimagine HR Communication</h2>
     <p>AI-powered. Inclusive. Instant.</p>
     <button style="margin-top:20px;padding:15px 30px;border:none;border-radius:10px;">
-      Join Early Access
+      Get Early Access
     </button>
   </div>
 </section>
